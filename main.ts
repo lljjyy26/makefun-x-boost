@@ -63,7 +63,12 @@ const payload = JSON.stringify({ posts }, null, 2) + "\n";
 async function writeOutput(): Promise<string> {
   const fs = await import("node:fs/promises");
   const path = await import("node:path");
-  for (const dir of ["/output", path.join(process.cwd(), "output")]) {
+  const dirs = [
+    process.env.MAKEFUN_OUTPUT_DIR,
+    "/output",
+    path.join(process.cwd(), "output"),
+  ].filter((dir): dir is string => Boolean(dir));
+  for (const dir of dirs) {
     try {
       await fs.mkdir(dir, { recursive: true });
       const file = path.join(dir, "POSTS.json");
